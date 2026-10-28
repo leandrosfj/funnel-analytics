@@ -6,7 +6,7 @@ Approved direction: the user delegated the next least-complex project and implem
 
 A responsive visual campaign funnel with four typed stages (ad, page, lead, sale), editable node positions/connections/source bindings, period and previous-period comparison, consolidated reporting and five explicit data states. All metrics, users and workspaces are fictional. No private source implementation is consulted or copied.
 
-Stack: Nuxt 3/Vue 3, Vue Flow, Chart.js, TypeScript, Nitro Node BFF, Drizzle/node-postgres, PostgreSQL 16. A separate small Node HTTP metrics simulator requires a server-only API key. The BFF runs in Nuxt's server rather than adding a separate API framework; contracts and trust boundaries remain explicit. Compose starts database, versioned migration/seed job, simulator and application. App binds only loopback port 3001; database/provider have no host ports.
+Stack: Nuxt 4/Vue 3, Vue Flow, Chart.js, TypeScript, Nitro Node BFF, Drizzle/node-postgres, PostgreSQL 16. A separate small Node HTTP metrics simulator requires a server-only API key. The BFF runs in Nuxt's server rather than adding a separate API framework; contracts and trust boundaries remain explicit. Compose starts database, versioned migration/seed job, simulator and application. App binds only loopback port 3001; database/provider have no host ports.
 
 ## Data and isolation
 
@@ -52,3 +52,5 @@ Expected coverage is exactly one valid row per requested UTC date. Empty rows = 
 Node values: ad=impressions (secondary CTR), page=clicks as the explicitly documented tracked-visit proxy (secondary leads/clicks), lead=leads (secondary CPL), sale=sales (secondary cost per sale). Edges express visual organization only; they do not imply measured cohort transitions. Node rates always use the bound source's raw components.
 
 Each source has its own state in each period. Consolidation deduplicates IDs and sums only available raw components, with partial=true whenever any bound source lacks complete coverage. Totals are labeled for connected sources; unbound nodes stay visibly unbound. Comparison values are returned only when both periods are complete and use the identical set of bound source IDs; otherwise comparison=null with a reason. A failed previous period never becomes zero. Daily series keep null gaps and mark partial coverage rather than fabricating zero.
+
+Dependency decision: the latest Nuxt 3 release reported unresolved moderate framework advisories with a fix in the current Nuxt 4 series. Since this is a new independent project, use the patched Nuxt 4 release with the same Vue/Nitro behavior rather than retaining a vulnerable major merely to mirror an older guide. Preserve the original functional scope; use the supported app/ directory layout.

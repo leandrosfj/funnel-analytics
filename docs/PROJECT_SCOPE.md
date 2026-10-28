@@ -14,7 +14,7 @@ An independently designed portfolio demonstration for creators, digital products
 
 ## Concrete first implementation
 
-Nuxt 3/Vue 3/TypeScript, Vue Flow, Chart.js, Nitro BFF, Drizzle/node-postgres and PostgreSQL 16. A separate Node HTTP process is the fake provider. Nitro replaces an additional API framework so this small local application has fewer deployment boundaries. Versioned SQL migrations with checksum ledger; isolated migration credentials and reproducible demo seed. Two fixed demo identities map to different workspaces; identity administration is not implemented.
+Nuxt 4/Vue 3/TypeScript, Vue Flow, Chart.js, Nitro BFF, Drizzle/node-postgres and PostgreSQL 16. A separate Node HTTP process is the fake provider. Nitro replaces an additional API framework so this small local application has fewer deployment boundaries. Versioned SQL migrations with checksum ledger; isolated migration credentials and reproducible demo seed. Two fixed demo identities map to different workspaces; identity administration is not implemented.
 
 One seeded editable funnel per workspace; up to 30 nodes and 60 forward edges. Add/edit/remove nodes, source binding and saved positions/edges with optimistic revision checks. Server-authenticated scope cannot be chosen by request fields. A signed HttpOnly SameSite=Strict local session, mutation Origin/content-type checks, handler-local login limits, validation, safe JSON logs and healthcheck form the safety baseline.
 
