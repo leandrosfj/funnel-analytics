@@ -1,0 +1,91 @@
+name: funnel-analytics
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: funnelstudio
+      POSTGRES_USER: studio_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-demo-admin-password}
+    volumes:
+      - studio-data:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/001_runtime_role.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studio_admin -d funnelstudio"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    build:
+      context: .
+      target: migrate
+    environment:
+      ADMIN_DATABASE_URL: postgresql://studio_admin:${POSTGRES_PASSWORD:-local-demo-admin-password}@postgres:5432/funnelstudio
+    depends_on:
+      postgres:
+        condition: service_healthy
+  metrics:
+    image: node:22-bookworm-slim
+    working_dir: /service
+    user: node
+    command: ["node", "server.mjs"]
+    environment:
+      METRICS_KEY: ${METRICS_KEY:-local-demo-private-metrics-key}
+    volumes:
+      - ./metrics/server.mjs:/service/server.mjs:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:4000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "127.0.0.1:${PORT:-3001}:3000"
+    environment:
+      NUXT_DATABASE_URL: postgresql://funnel_app:local-demo-app-password@postgres:5432/funnelstudio
+      NUXT_SESSION_SECRET: ${SESSION_SECRET:-local-demo-session-signing-secret-at-least-32-bytes}
+      NUXT_DEMO_PASSWORD: ${DEMO_PASSWORD:-DemoFunnel2026!}
+      NUXT_METRICS_URL: http://metrics:4000
+      NUXT_METRICS_KEY: ${METRICS_KEY:-local-demo-private-metrics-key}
+      NUXT_PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3001}
+      NUXT_SECURE_COOKIES: "false"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      metrics:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))",
+        ]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+      start_period: 20s
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+  checks:
+    profiles: ["test"]
+    build:
+      context: .
+      target: migrate
+    command: ["node", "scripts/check-rls.mjs"]
+    environment:
+      DATABASE_URL: postgresql://funnel_app:local-demo-app-password@postgres:5432/funnelstudio
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+volumes:
+  studio-data:

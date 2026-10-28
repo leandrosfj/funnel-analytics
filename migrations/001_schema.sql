@@ -1,0 +1,18 @@
+CREATE TABLE tenants(id uuid PRIMARY KEY, name varchar(80) NOT NULL);
+CREATE TABLE sources(id uuid PRIMARY KEY, tenant_id uuid NOT NULL REFERENCES tenants(id), name varchar(100) NOT NULL, channel varchar(40) NOT NULL);
+CREATE INDEX sources_tenant_idx ON sources(tenant_id);
+CREATE TABLE funnels(id uuid PRIMARY KEY, tenant_id uuid NOT NULL REFERENCES tenants(id), name varchar(100) NOT NULL, revision integer NOT NULL DEFAULT 1 CHECK(revision > 0), canvas jsonb NOT NULL, updated_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX funnels_tenant_idx ON funnels(tenant_id);
+ALTER TABLE tenants ENABLE ROW LEVEL SECURITY;
+ALTER TABLE tenants FORCE ROW LEVEL SECURITY;
+ALTER TABLE sources ENABLE ROW LEVEL SECURITY;
+ALTER TABLE sources FORCE ROW LEVEL SECURITY;
+ALTER TABLE funnels ENABLE ROW LEVEL SECURITY;
+ALTER TABLE funnels FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_scope ON tenants FOR ALL TO funnel_app USING(id=nullif(current_setting('app.tenant_id',true),'')::uuid) WITH CHECK(id=nullif(current_setting('app.tenant_id',true),'')::uuid);
+CREATE POLICY source_scope ON sources FOR ALL TO funnel_app USING(tenant_id=nullif(current_setting('app.tenant_id',true),'')::uuid) WITH CHECK(tenant_id=nullif(current_setting('app.tenant_id',true),'')::uuid);
+CREATE POLICY funnel_scope ON funnels FOR ALL TO funnel_app USING(tenant_id=nullif(current_setting('app.tenant_id',true),'')::uuid) WITH CHECK(tenant_id=nullif(current_setting('app.tenant_id',true),'')::uuid);
+REVOKE ALL ON tenants,sources,funnels FROM PUBLIC;
+GRANT USAGE ON SCHEMA public TO funnel_app;
+GRANT SELECT ON tenants,sources,funnels TO funnel_app;
+GRANT INSERT,UPDATE,DELETE ON funnels TO funnel_app;
