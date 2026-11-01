@@ -19,7 +19,7 @@ The internal metrics provider is a controlled synthetic service. Do not allow us
 
 ## Publication checklist for the owner
 
-The user has not authorized publication in this delivery. Before publishing, inspect the entire Git history, ignored artifacts, screenshots, docs/examples, logs and workflow settings; rotate any real secret and remove unrelated private material. Choose what to expose deliberately: public generic behavior and synthetic examples can demonstrate engineering, while commercial differentiation, customer identities, precise internal workflows and real operational mappings can remain private. Comprehensive documentation should explain this demo thoroughly without revealing another project's implementation.
+The user authorized private GitHub backup on 2026-10-31; public release remains unapproved. Before publishing, inspect the entire Git history, ignored artifacts, screenshots, docs/examples, logs and workflow settings; rotate any real secret and remove unrelated private material. Choose what to expose deliberately: public generic behavior and synthetic examples can demonstrate engineering, while commercial differentiation, customer identities, precise internal workflows and real operational mappings can remain private. Comprehensive documentation should explain this demo thoroughly without revealing another project's implementation.
 
 MIT licenses only this independent code. It cannot grant rights over third-party proprietary assets. This boundary is an engineering exposure review, not a legal determination of ownership.
 
@@ -28,3 +28,15 @@ MIT licenses only this independent code. It cannot grant rights over third-party
 The final `npm audit --json` reports **7 low-severity affected package entries, zero moderate/high/critical**. They share the transitive `deepmerge@4.3.1` advisory [GHSA-gcqx-w48m-w2h4](https://github.com/advisories/GHSA-gcqx-w48m-w2h4), updated 27 October 2026. The reviewed advisory lists no patched version; the npm registry's latest deepmerge was 4.3.1 when checked. The dependency chain is Nuxt → Nitro → Rollup node-resolve plugin → deepmerge. The earlier installation audit had reported zero; the final refreshed audit supersedes that snapshot.
 
 This occurrence is in build tooling in the installed dependency tree; no runtime exploitation path was demonstrated in this review. That is a scoped observation, not a guarantee. Keep build configuration/dependencies trusted, monitor the upstream fix and re-audit before publication/deployment. A forced downgrade suggested by audit would abandon the verified framework version and is not applied blindly. No claim of a clean dependency audit is made.
+
+## Refreshed dependency audit — 2026-10-31
+
+A new `npm audit --json` returns **12 moderate and 2 low affected package entries, zero high/critical**. This is the current result; the delivery audit above is historical. Entries can include several packages affected by one transitive advisory and are not fourteen independent demonstrated exploits.
+
+- `glob`: [GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4), cancellation can leave filesystem traversal running; upstream lists 14.0.2 as patched.
+- `minimatch`: [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249), pattern amplification/denial of service; upstream lists 11.0.1 as patched.
+- The earlier low-severity deepmerge advisory also remains in the installed tree.
+
+The installed occurrences come through Nitro's build/tracing/archive dependencies (including glob 10/13 and minimatch 5/9/10). A major override across these callers requires compatibility checks, not just a smaller audit count. The application does not accept user-supplied glob patterns or provider URLs; no runtime exploit was established in this review, and this observation is not an exemption from fixing the dependencies.
+
+Follow-up: update a compatible upstream dependency chain (or test narrowly scoped overrides), prove clean installation, typecheck/unit/build, real DB/API and browser flows, inspect the final runtime artifact, then repeat audit. Preserve this private snapshot while that work is reviewed. No dependency or lockfile changes were made by the backup task.

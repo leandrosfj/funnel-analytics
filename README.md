@@ -54,7 +54,7 @@ npm run test:e2e
 npm run screenshots
 ```
 
-The last command writes real PNG originals to `docs/screenshots/` and modifies the synthetic demo canvas. Keep screenshots from controlled local data. See [testing evidence](docs/TESTING.md) for results and boundaries; CI configuration exists, but no hosted run or load measurement is claimed.
+The last command writes real PNG originals to `docs/screenshots/` and modifies the synthetic demo canvas. Keep screenshots from controlled local data. See [testing evidence](docs/TESTING.md) for results and boundaries; CI runs in the private GitHub repository; recorded outcomes are in TESTING.md. No load measurement is claimed.
 
 ## Documentation
 
@@ -67,10 +67,10 @@ The last command writes real PNG originals to `docs/screenshots/` and modifies t
 <details>
 <summary>Resumo em português</summary>
 
-Segundo MVP do portfólio, com dados totalmente fictícios. O canvas permite organizar etapas e associar fontes; o backend calcula taxas ponderadas, diferencia ausência de dados de zero e compara períodos iguais. O PostgreSQL isola os dois ambientes com RLS real. A galeria contém prints reais para reaproveitar no portfólio. O escopo completo e as evoluções permanecem documentados. Não foi publicado em serviço externo e não deve ser apresentado como integração real ou sistema pronto para produção.
+Segundo MVP do portfólio, com dados totalmente fictícios. O canvas permite organizar etapas e associar fontes; o backend calcula taxas ponderadas, diferencia ausência de dados de zero e compara períodos iguais. O PostgreSQL isola os dois ambientes com RLS real. A galeria contém prints reais para reaproveitar no portfólio. O escopo completo e as evoluções permanecem documentados. Está salvo em repositório privado no GitHub, aguardando revisão, e não deve ser apresentado como integração real ou sistema pronto para produção.
 
 </details>
 
 ## Limits and reuse
 
-Synthetic metrics only; one seeded funnel per workspace; fixed demo identities; 15-minute signed sessions; no production identity management, ingestion scheduling, billing or hosted deployment. Read the [security boundaries](docs/SECURITY.md) before adapting it. MIT covers this independent implementation; it grants no rights over unrelated proprietary projects. No remote publication has been performed.
+Synthetic metrics only; one seeded funnel per workspace; fixed demo identities; 15-minute signed sessions; no production identity management, ingestion scheduling, billing or hosted deployment. Read the [security boundaries](docs/SECURITY.md) before adapting it. MIT covers this independent implementation; it grants no rights over unrelated proprietary projects. A private GitHub backup exists; public release remains unapproved.

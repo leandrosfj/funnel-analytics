@@ -1,6 +1,14 @@
 # Estado para retomada — Funnel Analytics
 
-Entrega local concluída na sessão de 27/10/2026 (capturas com período UTC chegando a 28/10). Segundo projeto autorizado após o Link Tracker. **Sem remoto, PR ou publicação.**
+## Atualização de 31/10/2026 — backup privado e serviços parados
+
+- Repositório privado: https://github.com/leandrosfj/funnel-analytics. Privacidade e conta `leandrosfj` confirmadas pela API.
+- `origin` configurado; branch `feat/first-delivery` com tracking remoto. Snapshot original `c4d54f6` enviado com todo o histórico e PNGs, e comparação de todos os hashes de arquivos local/remoto sem diferenças.
+- O proprietário ainda vai revisar. A autorização atual permite backup privado; publicação pública e alterações no perfil continuam dependendo de autorização explícita.
+- Nenhuma aplicação, worker ou banco deste projeto fica em execução local. Portas 8080/3001/18080 sem listeners; containers legados já estavam parados. Volumes preservados.
+- O primeiro CI hospedado passou: https://github.com/leandrosfj/funnel-analytics/actions/runs/41264565027. Resultado e limites em `docs/TESTING.md`. Os registros de 27/10 abaixo são históricos.
+
+Entrega local concluída na sessão de 27/10/2026 (capturas com período UTC chegando a 28/10). Segundo projeto autorizado após o Link Tracker. **Backup privado no GitHub desde 31/10/2026; sem PR ou publicação pública.**
 
 ## Para revisar agora
 
@@ -20,7 +28,7 @@ Os exemplos são independentes e fictícios. Clique é proxy de visita; conexõe
 
 17 testes unitários, typecheck, formatação, build de produção, 11 verificações PostgreSQL reais, smoke HTTP e quatro testes Chromium desktop/mobile passaram. A revisão independente encontrou disputas de respostas/sessão/revisão e perda de rascunho durante save; foram corrigidas e cobertas. A comparação do JSONB e rótulos temporariamente vazios também têm regressões. Há 17 PNGs reais em `docs/screenshots/`, com catálogo e reprodução.
 
-O audit final registra sete alertas baixos da mesma dependência transitiva deepmerge, sem versão corrigida disponível; zero moderados/altos/críticos. Consultar `docs/SECURITY.md` antes de publicação. Nenhum resultado de CI hospedado ou carga foi inventado.
+O audit de 27/10 registrou sete alertas baixos. A consulta atual de 31/10 reporta 12 moderados e 2 baixos (zero altos/críticos); o resultado mais recente e a tarefa de correção estão em `docs/SECURITY.md`. Consultar `docs/SECURITY.md` antes de publicação. Nenhum resultado de CI hospedado ou carga foi inventado.
 
 ## Documentos
 
@@ -32,4 +40,4 @@ A regra geral de prints originais, documentação completa, rastreabilidade de e
 
 Produção: trocar autenticação demo, HTTPS/cookies, segredos, operação/limites de ingresso e rate limit distribuído. Evoluções de produto: conectores reais autorizados, contas/tenants, agendamento, exports e colaboração. Isso está registrado como futuro, não ocultado no escopo entregue.
 
-O Link Tracker continua separado em `../link-tracker`, porta 8080, com seu próprio HANDOFF e galeria. Nenhum volume ou fonte de outro projeto foi removido.
+O Link Tracker continua separado em `../link-tracker`, parado, com porta 8080 quando iniciado, com seu próprio HANDOFF e galeria. Nenhum volume ou fonte de outro projeto foi removido.

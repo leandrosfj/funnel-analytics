@@ -1,6 +1,6 @@
 # Delivery matrix and roadmap
 
-Status: all seven MVP capabilities delivered and verified locally. Full evolution scope remains below. No remote publication or hosted CI result is claimed.
+Status: all seven MVP capabilities delivered and verified locally. Full evolution scope remains below. Private GitHub backup was created on 2026-10-31; owner review and public release remain pending. See TESTING.md for hosted CI evidence.
 
 | Capability         | MVP acceptance                                                 | Status            |
 | ------------------ | -------------------------------------------------------------- | ----------------- |
@@ -36,3 +36,11 @@ Status: all seven MVP capabilities delivered and verified locally. Full evolutio
 - [ ] If authorized: remote publication, actual badge/description/topics and profile changes.
 
 - [ ] Track the unpatched low-severity deepmerge advisory and re-audit before publication.
+
+## Private backup checkpoint — 2026-10-31
+
+- [x] Private user-owned GitHub repository, complete history and original screenshot assets backed up; remote blob hashes verified.
+- [x] Local services/processes checked and stopped; persistent volumes preserved.
+- [ ] Owner reviews the implementation and decides whether to make any material public.
+- [ ] Resolve newly reported moderate glob/minimatch transitive advisories with a compatible dependency update and full regression run; see SECURITY.md.
+- [x] First hosted CI passed on the original backup snapshot; run and exact commit recorded in TESTING.md.
