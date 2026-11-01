@@ -15,3 +15,7 @@ A fresh read-only reviewer examined the entire implementation, including uncommi
 | Conversion existed in report but lacked a visible summary | Add sales conversion from the already tested weighted rate                                                            | Browser assertion initially fails for absent element, then passes with real percentage                |
 
 The reviewer reported no additional concrete isolation, private-key exposure or arithmetic defect in the examined paths. This is a scoped engineering review, not security certification. Fault injection is confined to tests; portfolio screenshots show the real application's supported synthetic scenarios, not mocked successful flows.
+
+## Dependency fix review — 2026-10-31
+
+A fresh reviewer inspected the local MIT deepmerge fix, override resolution, lockfile, Docker vendor copy, audit gate and actual build callers. The demonstrated prototype-poisoning path is fixed with own-property definition. Review feedback removed a residual extraneous lock entry and expanded NFT coverage from static require (which does not use glob) to dynamic require (which does). Real archive and glob cancellation/listing checks were added. No product/UI behavior was changed.

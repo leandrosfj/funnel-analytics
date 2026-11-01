@@ -1,5 +1,13 @@
 # Estado para retomada — Funnel Analytics
 
+## Correção do audit — 31/10/2026
+
+Os alertas registrados no backup foram tratados: `glob` 14.0.3 e `minimatch` 11.0.3 fixados por overrides; `deepmerge` substituído por fork local corrigido, com licença/procedência em `vendor/deepmerge/README.md`. Não há release oficial corrigida do deepmerge. O fork preserva o código original e usa definição de propriedades próprias para impedir a troca de protótipo por `__proto__`.
+
+`npm audit` retorna zero alertas na árvore auditável; o pacote local não é avaliado pelo registry e tem regressão de segurança própria. Foram verificados 20 testes, typecheck, instalação limpa/build Node 22 em Docker, 11 checks RLS, smoke HTTP e quatro testes de navegador. CI passou a bloquear qualquer alerta do npm audit. A revisão independente verificou o patch e apontou melhorias de cobertura/limpeza de lock, incorporadas. Nenhuma alteração na UI; 17 PNGs existentes preservados.
+
+Esta correção é independente da implementação do próximo projeto. Manter o fork temporário até substituição upstream validada. Serviços são encerrados após os testes; dados/volumes preservados. O histórico anterior abaixo registra os resultados anteriores, não pendências ainda abertas.
+
 ## Atualização de 31/10/2026 — backup privado e serviços parados
 
 - Repositório privado: https://github.com/leandrosfj/funnel-analytics. Privacidade e conta `leandrosfj` confirmadas pela API.

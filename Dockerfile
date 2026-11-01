@@ -1,6 +1,7 @@
 FROM node:22-bookworm-slim AS dependencies
 WORKDIR /app
 COPY package.json package-lock.json ./
+COPY vendor vendor
 RUN npm ci --ignore-scripts
 FROM dependencies AS build
 COPY . .

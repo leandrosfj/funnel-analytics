@@ -47,3 +47,9 @@ Fresh local `npm test`: 17/17 passing. Current `npm audit`: 12 moderate and 2 lo
 The verify job runs clean npm install, strict typecheck, 17 unit checks, formatting, production build, clean Compose startup, 11 real runtime-role RLS checks, HTTP smoke and four Chromium checks, then tears down Compose. It succeeded. Dependency audit findings remain separate; a green CI does not mean the dependency audit is clear.
 
 The following checkpoint changes only backup/status documentation and project instructions. Its commit message uses `[skip ci]` to avoid rerunning the same unchanged product code merely to record the successful run. The code verification applies to the exact snapshot above.
+
+## Dependency remediation proof — 2026-10-31
+
+The original deepmerge failed a literal prototype-poisoning regression. The patched dependency passes it through Rollup's actual resolution path, including hostile target/null-prototype inputs, nested values, arrays, symbols and custom merge. A dynamic-require NFT fixture exercises the upgraded glob caller, and archive/glob checks exercise changed matching/tracing dependencies.
+
+The updated tree passes 20 unit checks, strict typecheck, formatting, clean Docker npm install/production build, 11 actual PostgreSQL RLS checks, HTTP smoke and four Chromium checks. The UI did not change; screenshot originals remain valid. `npm audit --json` returns zero entries; see SECURITY.md for why the local unpublished fork also needs independent verification. Full audit is now a CI gate.
