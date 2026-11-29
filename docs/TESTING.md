@@ -30,11 +30,11 @@ The historical RED runs found dirty JSON ordering, incomplete draft rendering, l
 
 Use the commands in README.md against the local Compose stack. `scripts/smoke.py` accepts `--base-url`; Playwright supports `BASE_URL`, with the default fixture Origin intentionally matching the provided Compose demo. The public local password is in README and `.env.example`. Run stateful browser/smoke checks sequentially; both edit the same fictional canvas. Avoid rapid repeated full browser runs within one minute because the real login limiter permits 20 requests per socket address/minute.
 
-The CI workflow defines the same verification path on Ubuntu/Node 22 with Docker and Chromium. Its first hosted private-repository run passed; the exact snapshot and run are recorded below. No load test, full accessibility audit, live provider integration, penetration test, production deployment or resilience SLA was performed. Host Node 25 emits engine warnings and is unsupported; the verified production image uses supported Node 22.
+The CI workflow defines the same verification path on Ubuntu/Node 22 with Docker and Chromium. Its first hosted run passed; the exact snapshot and run are recorded below. No load test, full accessibility audit, live provider integration, penetration test, production deployment or resilience SLA was performed. Host Node 25 emits engine warnings and is unsupported; the verified production image uses supported Node 22.
 
-## Backup review — 2026-10-31
+## Repository review — 2026-10-31
 
-The complete committed history and screenshot originals were pushed to a private repository in the owner's account. Remote commit and per-file Git blob hashes match local source. Git integrity and the targeted history/reference/credential-file scans passed. Scans support review; they do not certify legal ownership or absence of every possible secret.
+Remote commit and per-file Git blob hashes match local source. Git integrity and the targeted history/reference/credential-file scans passed. Scans support review; they do not certify legal ownership or absence of every possible secret.
 
 Local processes, working directories, Docker labels/mounts and application ports were inspected. No application/worker/database for either portfolio demo remains running locally. Persistent volumes and stopped legacy containers were preserved. GitHub Actions jobs run in disposable hosted runners and include Compose teardown.
 
@@ -46,7 +46,7 @@ Fresh local `npm test`: 17/17 passing. Current `npm audit`: 12 moderate and 2 lo
 
 The verify job runs clean npm install, strict typecheck, 17 unit checks, formatting, production build, clean Compose startup, 11 real runtime-role RLS checks, HTTP smoke and four Chromium checks, then tears down Compose. It succeeded. Dependency audit findings remain separate; a green CI does not mean the dependency audit is clear.
 
-The following checkpoint changes only backup/status documentation and project instructions. Its commit message uses `[skip ci]` to avoid rerunning the same unchanged product code merely to record the successful run. The code verification applies to the exact snapshot above.
+Later commits that only change documentation keep the same product code. The code verification applies to the exact snapshot above.
 
 ## Dependency remediation proof — 2026-10-31
 

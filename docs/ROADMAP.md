@@ -1,6 +1,6 @@
 # Delivery matrix and roadmap
 
-Status: all seven MVP capabilities delivered and verified locally. Full evolution scope remains below. Private GitHub backup was created on 2026-10-31; owner review and public release remain pending. See TESTING.md for hosted CI evidence.
+Status: all seven MVP capabilities delivered and verified locally. Full evolution scope remains below. Published on GitHub under the MIT license. See TESTING.md for hosted CI evidence.
 
 | Capability         | MVP acceptance                                                 | Status            |
 | ------------------ | -------------------------------------------------------------- | ----------------- |
@@ -38,10 +38,9 @@ Status: all seven MVP capabilities delivered and verified locally. Full evolutio
 - [x] Address deepmerge via a documented, regression-tested temporary local fix; audit now returns zero.
 - [ ] Replace the temporary fork with a compatible official upstream fix once available.
 
-## Private backup checkpoint — 2026-10-31
+## Public release checkpoint — 2026-11-29
 
-- [x] Private user-owned GitHub repository, complete history and original screenshot assets backed up; remote blob hashes verified.
-- [x] Local services/processes checked and stopped; persistent volumes preserved.
-- [ ] Owner reviews the implementation and decides whether to make any material public.
+- [x] Full Git history scanned for confidential references and secret formats before release.
+- [x] Session notes removed from the public tree; documentation reworded for a public repository.
 - [x] Resolve glob/minimatch advisories with pinned overrides and full regression run; see SECURITY.md.
-- [x] First hosted CI passed on the original backup snapshot; run and exact commit recorded in TESTING.md.
+- [x] First hosted CI passed; run and exact commit recorded in TESTING.md.

@@ -1,5 +1,7 @@
 # Funnel Studio
 
+[![CI](https://github.com/leandrosfj/funnel-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/leandrosfj/funnel-analytics/actions/workflows/ci.yml)
+
 A visual funnel analytics portfolio demo: arrange stages, bind metric sources and understand coverage before trusting the totals. All people, campaigns and metrics are fictional.
 
 ![Desktop workspace](docs/screenshots/v0.1.0-workspace-desktop.png)
@@ -62,7 +64,7 @@ The last command writes real PNG originals to `docs/screenshots/` and modifies t
 - [Architecture and model](docs/ARCHITECTURE.md), [decisions](docs/DECISIONS.md)
 - [API examples](docs/API.md), [operations and troubleshooting](docs/OPERATIONS.md)
 - [Security and exposure](docs/SECURITY.md), [verification](docs/TESTING.md), [review](docs/REVIEW.md)
-- [Screenshot catalog](docs/screenshots/README.md), [continuation handoff](HANDOFF.md)
+- [Screenshot catalog](docs/screenshots/README.md)
 
 <details>
 <summary>Resumo em português</summary>
