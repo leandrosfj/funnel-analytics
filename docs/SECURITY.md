@@ -43,7 +43,7 @@ Follow-up: update a compatible upstream dependency chain (or test narrowly scope
 
 ## Remediation — 2026-10-31
 
-The three advisory families above have been addressed. All resolved glob copies now use 14.0.3 and minimatch copies use 11.0.3 through explicit overrides. The framework remains Nuxt 4.6.3. New major transitive versions were checked through real Nitro NFT dynamic-require tracing, glob cancellation/listing and archive generation, followed by production build/API/browser acceptance.
+The three advisory families above have been addressed. All resolved glob copies now use 14.0.3 and minimatch copies use 11.0.3 through explicit overrides. The framework was later raised from Nuxt 4.6.3 to 4.7.0 (2026-11-29) to close new Nuxt and node-forge advisories; `npm audit --audit-level=low` reports zero again, and the archive check was adapted to the archiver 8 class API. New major transitive versions were checked through real Nitro NFT dynamic-require tracing, glob cancellation/listing and archive generation, followed by production build/API/browser acceptance.
 
 No official deepmerge fix is published. `vendor/deepmerge` is an explicitly maintained, MIT-licensed copy of the published 4.3.1 CommonJS distribution with original-source SHA-256 and provenance. It replaces the three assignments to destination keys with `Object.defineProperty` own data properties, so copying `__proto__` from either input cannot invoke the inherited setter. The patched local package has a distinct name and is not an upstream release. Regression tests resolve it through the actual Rollup caller; they first failed against the original package and then passed against the fix. Array/symbol/custom-merge behavior is preserved.
 

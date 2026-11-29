@@ -43,7 +43,12 @@ it("retains nested values, array, symbol and custom-merge behavior used by calle
 it("traces and archives files through Nitro's real dependency callers", async () => {
   const nitroRequire = createRequire(import.meta.resolve("nitropack"));
   const { nodeFileTrace } = nitroRequire("@vercel/nft");
-  const archiver = nitroRequire("archiver");
+  // archiver >= 8 exports archive classes; older versions export a factory.
+  const archiverModule = nitroRequire("archiver");
+  const createZip = () =>
+    typeof archiverModule === "function"
+      ? archiverModule("zip")
+      : new archiverModule.ZipArchive();
   const dir = await mkdtemp(join(tmpdir(), "funnel-dependency-"));
   try {
     await mkdir(join(dir, "dynamic"));
@@ -68,7 +73,7 @@ it("traces and archives files through Nitro's real dependency callers", async ()
     expect(traced.fileList.has("helper.js")).toBe(true);
     expect(traced.fileList.has("dynamic/one.js")).toBe(true);
     expect(traced.fileList.has("dynamic/two.js")).toBe(true);
-    const archive = archiver("zip");
+    const archive = createZip();
     const chunks: Buffer[] = [];
     const ended = new Promise<void>((resolve, reject) => {
       archive.on("data", (data: Buffer) => chunks.push(data));

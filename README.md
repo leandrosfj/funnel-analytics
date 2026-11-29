@@ -6,7 +6,7 @@ A visual funnel analytics portfolio demo: arrange stages, bind metric sources an
 
 ![Desktop workspace](docs/screenshots/v0.1.0-workspace-desktop.png)
 
-**Stack:** Nuxt 4.6.3 · Vue 3 · TypeScript · Vue Flow · Chart.js · Nitro · Drizzle · PostgreSQL 16.
+**Stack:** Nuxt 4.7.0 · Vue 3 · TypeScript · Vue Flow · Chart.js · Nitro · Drizzle · PostgreSQL 16.
 
 ## Run locally
 
